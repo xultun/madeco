@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MADECO — Maderas Decorativas | Inspirando con madera de calidad</title>
+<meta name="description" content="MADECO, líder en importación y comercialización de maderas, ferretería, tintes, barnices y acabados en madera en República Dominicana." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:var(--orange);color:#fff}
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --green:#007F3E;
+  --green-deep:#005A2C;
+  --green-forest:#0E2A1B;
+  --orange:#E77625;
+  --orange-soft:#F39A57;
+  --gray:#77787B;
+  --cream:#FAF6EE;
+  --cream-warm:#F2EADB;
+  --ink:#1B1B1B;
+  --ink-soft:#3A3A3A;
+  --line:rgba(27,27,27,.12);
+  --serif:'Palatino Linotype','Palatino','Book Antiqua','URW Palladio L',Georgia,serif;
+  --sans:'Montserrat',system-ui,sans-serif;
+  --r-sm:6px;--r-md:14px;--r-lg:24px;--r-xl:36px;
+  --maxw:1380px;
+  --pad:clamp(20px,4vw,56px);
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.serif{font-family:var(--serif)}
+.eyebrow{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--orange)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.display{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(80px,10vw,140px) 0;position:relative}
+.divider{height:1px;background:var(--line);margin:0;width:100%}
+
+/* ============================================================
+   TOP UTILITY BAR
+   ============================================================ */
+.utility{background:var(--green-forest);color:#dfe7df;font-size:12px;padding:9px 0;letter-spacing:.04em}
+.utility .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.utility a{transition:color .25s}
+.utility a:hover{color:var(--orange-soft)}
+.utility .left,.utility .right{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.utility svg{width:13px;height:13px;vertical-align:-2px;margin-right:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.header{position:sticky;top:0;z-index:100;background:rgba(250,246,238,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.header.scrolled{border-bottom-color:var(--line);background:rgba(250,246,238,.96)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:32px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:28px;font-weight:700;color:var(--green);letter-spacing:.01em}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,127,62,.25)}
+.logo-mark svg{width:22px;height:22px;color:var(--orange)}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-text small{font-family:var(--sans);font-size:8.5px;font-weight:600;letter-spacing:.18em;color:var(--gray);text-transform:uppercase;margin-top:3px}
+
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;position:relative;padding:6px 0;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--orange);transition:width .35s ease}
+.nav-links a:hover,.nav-links a.active{color:var(--green)}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+
+.nav-cta{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:50px;transition:all .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(231,118,37,.3)}
+.btn-primary:hover{background:var(--green);box-shadow:0 10px 26px rgba(0,127,62,.35);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.btn-light{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn-light:hover{background:#fff;color:var(--green-forest)}
+.btn .arrow{display:inline-block;transition:transform .35s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+.menu-toggle{display:none;width:36px;height:36px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-toggle span{width:22px;height:1.5px;background:var(--ink);transition:all .3s}
+.menu-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;padding:60px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;min-height:78vh}
+.hero-content{padding-bottom:80px;position:relative;z-index:2}
+.hero-meta{display:flex;align-items:center;gap:18px;margin-bottom:38px}
+.hero-meta .num{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gray)}
+
+.hero h1{font-size:clamp(54px,8vw,124px);line-height:.95;letter-spacing:-.025em;margin-bottom:34px;color:var(--green-forest)}
+.hero h1 .it{font-style:italic;color:var(--orange);font-weight:400}
+.hero h1 .underline{position:relative;display:inline-block}
+.hero h1 .underline::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:14px;background:var(--orange);opacity:.18;border-radius:8px;z-index:-1}
+
+.hero-lead{font-size:17px;line-height:1.65;color:var(--ink-soft);max-width:480px;margin-bottom:42px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px}
+
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-top:30px;border-top:1px solid var(--line);max-width:560px}
+.stat .num{font-family:var(--serif);font-size:42px;color:var(--green);line-height:1;letter-spacing:-.02em;display:block;margin-bottom:8px}
+.stat .num em{font-style:italic;color:var(--orange);font-weight:400}
+.stat .label{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+
+/* hero collage */
+.hero-visual{position:relative;height:78vh;min-height:560px}
+.hv-img{position:absolute;border-radius:var(--r-md);overflow:hidden;background:#222;box-shadow:0 30px 60px -20px rgba(0,0,0,.25)}
+.hv-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.hv-img:hover img{transform:scale(1.06)}
+.hv-1{top:0;left:8%;width:62%;height:54%}
+.hv-2{bottom:8%;right:0;width:54%;height:46%;border-radius:var(--r-lg)}
+.hv-3{bottom:0;left:0;width:36%;height:34%;border-radius:50%}
+
+.hv-badge{position:absolute;top:36%;right:8%;background:var(--cream);padding:18px 22px;border-radius:50px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 32px rgba(0,0,0,.12);z-index:3;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hv-badge .ic{width:38px;height:38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:var(--orange)}
+.hv-badge .ic svg{width:20px;height:20px}
+.hv-badge .tx{font-size:11px}
+.hv-badge .tx strong{display:block;font-size:13px;color:var(--green-forest);font-weight:700;margin-bottom:1px}
+
+/* hero deco scribble */
+.hero-deco{position:absolute;top:-40px;right:-40px;width:380px;height:380px;background:radial-gradient(circle at 30% 30%,rgba(231,118,37,.18),transparent 60%);pointer-events:none;z-index:0}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee{background:var(--green-forest);color:#fff;padding:24px 0;overflow:hidden;border-top:1px solid var(--green);border-bottom:1px solid var(--green)}
+.marquee-track{display:flex;gap:60px;animation:scroll 36s linear infinite;white-space:nowrap;width:max-content}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-family:var(--serif);font-size:34px;font-style:italic;display:inline-flex;align-items:center;gap:60px}
+.marquee-item::after{content:"✦";color:var(--orange);font-style:normal;font-size:18px}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:start}
+.about-num{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--orange);margin-bottom:24px;display:block}
+.about h2{font-size:clamp(42px,5.4vw,82px);line-height:1;margin-bottom:36px;color:var(--green-forest)}
+.about h2 em{color:var(--orange);font-style:italic}
+.about-lead{font-size:18px;line-height:1.7;color:var(--ink-soft);margin-bottom:36px}
+.about-quote{padding:30px 0 30px 30px;border-left:3px solid var(--orange);font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.4;color:var(--green-forest);margin-bottom:42px}
+
+.mv-cards{display:grid;gap:18px}
+.mv-card{padding:32px 30px;border-radius:var(--r-md);background:#fff;border:1px solid var(--line);position:relative;transition:transform .4s ease,box-shadow .4s ease}
+.mv-card:hover{transform:translateX(8px);box-shadow:0 20px 40px -15px rgba(0,0,0,.1)}
+.mv-card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mv-card-head .tag{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.mv-card-head .ico{width:36px;height:36px;border-radius:50%;background:var(--cream-warm);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.mv-card-head .ico svg{width:18px;height:18px}
+.mv-card h3{font-size:24px;color:var(--green-forest);margin-bottom:10px}
+.mv-card p{font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+.categories{background:var(--cream-warm);position:relative;overflow:hidden}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+.cat-head h2{font-size:clamp(42px,5.4vw,80px);max-width:760px;color:var(--green-forest)}
+.cat-head h2 em{color:var(--orange);font-style:italic}
+.cat-head p{max-width:340px;color:var(--ink-soft);font-size:15px;line-height:1.65}
+
+.cat-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;grid-auto-rows:240px}
+.cat{position:relative;border-radius:var(--r-md);overflow:hidden;background:#222;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat:hover{transform:translateY(-6px)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,filter .5s ease;filter:saturate(.85) brightness(.85)}
+.cat:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(.95)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(14,42,27,.85));pointer-events:none}
+.cat-content{position:absolute;left:28px;right:28px;bottom:24px;color:#fff;z-index:2}
+.cat-content .num{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--orange-soft);margin-bottom:8px;display:block}
+.cat-content h3{font-size:26px;line-height:1.1;margin-bottom:8px;color:#fff}
+.cat-content .arr{position:absolute;top:50%;right:0;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;opacity:0;transition:all .4s ease}
+.cat-content .arr svg{width:14px;height:14px;color:#fff}
+.cat:hover .cat-content .arr{opacity:1;transform:translateY(-50%) translateX(0)}
+.cat-content p{font-size:13px;color:rgba(255,255,255,.78);max-width:80%}
+
+.cat-1{grid-column:span 7;grid-row:span 2}
+.cat-2{grid-column:span 5}
+.cat-3{grid-column:span 5}
+.cat-4{grid-column:span 4}
+.cat-5{grid-column:span 4}
+.cat-6{grid-column:span 4}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services{background:var(--green-forest);color:#fff;position:relative;overflow:hidden}
+.services::before{content:"";position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(231,118,37,.18),transparent 65%);pointer-events:none}
+.serv-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:40px;margin-bottom:80px}
+.serv-head .eyebrow{color:var(--orange-soft)}
+.serv-head .eyebrow::before{background:var(--orange-soft)}
+.serv-head h2{font-size:clamp(40px,5vw,76px);color:#fff;max-width:780px;margin-top:18px}
+.serv-head h2 em{color:var(--orange);font-style:italic}
+
+.serv-list{border-top:1px solid rgba(255,255,255,.15)}
+.serv-row{display:grid;grid-template-columns:60px 1fr 2fr 1fr 60px;gap:24px;align-items:center;padding:36px 0;border-bottom:1px solid rgba(255,255,255,.15);transition:padding .4s ease;cursor:pointer;position:relative}
+.serv-row:hover{padding-left:20px;padding-right:20px}
+.serv-row:hover .serv-arrow{background:var(--orange);transform:rotate(-45deg) translate(-3px,3px)}
+.serv-row::before{content:"";position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,rgba(231,118,37,.12),transparent);transition:width .5s ease;z-index:0}
+.serv-row:hover::before{width:100%}
+.serv-row > *{position:relative;z-index:1}
+.serv-num{font-family:var(--serif);font-style:italic;color:var(--orange-soft);font-size:18px}
+.serv-title{font-family:var(--serif);font-size:32px;line-height:1.1}
+.serv-desc{color:rgba(255,255,255,.65);font-size:14.5px;line-height:1.6}
+.serv-tag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-soft);text-align:right}
+.serv-arrow{justify-self:end;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:all .4s ease}
+.serv-arrow svg{width:14px;height:14px;color:#fff}
+
+/* ============================================================
+   VALUES — editorial numbered list
+   ============================================================ */
+.values{background:var(--cream)}
+.val-head{max-width:880px;margin-bottom:80px}
+.val-head h2{font-size:clamp(42px,5.6vw,84px);line-height:1;color:var(--green-forest);margin-top:22px}
+.val-head h2 em{color:var(--orange);font-style:italic}
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.val{background:var(--cream);padding:42px 32px 38px;position:relative;transition:background .4s ease,transform .4s ease;cursor:default}
+.val:hover{background:#fff}
+.val .num{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--orange);margin-bottom:24px;display:block}
+.val h4{font-size:26px;line-height:1.1;margin-bottom:14px;color:var(--green-forest)}
+.val p{font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.val .ico{width:42px;height:42px;border-radius:50%;background:var(--cream-warm);display:flex;align-items:center;justify-content:center;color:var(--green);margin-bottom:22px;transition:all .4s ease}
+.val:hover .ico{background:var(--orange);color:#fff;transform:scale(1.1)}
+.val .ico svg{width:20px;height:20px}
+
+/* ============================================================
+   LOCATIONS / MAP
+   ============================================================ */
+.locations{background:#fff;border-top:1px solid var(--line)}
+.loc-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.loc h2{font-size:clamp(40px,5vw,72px);line-height:1;color:var(--green-forest);margin-top:22px;margin-bottom:30px}
+.loc h2 em{color:var(--orange);font-style:italic}
+.loc-lead{color:var(--ink-soft);font-size:15.5px;line-height:1.65;margin-bottom:42px}
+.loc-list{list-style:none;display:grid;gap:18px}
+.loc-item{padding:24px 26px;border:1px solid var(--line);border-radius:var(--r-md);transition:all .4s ease;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.loc-item:hover,.loc-item.active{border-color:var(--green);background:var(--cream);box-shadow:0 14px 30px -12px rgba(0,127,62,.18)}
+.loc-item .pin{width:42px;height:42px;border-radius:50%;background:var(--green);color:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .4s ease}
+.loc-item:hover .pin{background:var(--orange);color:#fff;transform:scale(1.05)}
+.loc-item .pin svg{width:20px;height:20px}
+.loc-item .info h4{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-forest);margin-bottom:6px}
+.loc-item .info p{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.loc-item .arr{color:var(--gray);transition:all .3s}
+.loc-item:hover .arr{color:var(--orange);transform:translateX(4px)}
+
+.map-frame{position:relative;border-radius:var(--r-lg);overflow:hidden;height:560px;background:var(--cream-warm);box-shadow:0 30px 60px -20px rgba(0,0,0,.18)}
+.map-frame iframe{width:100%;height:100%;border:0;filter:saturate(.85)}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{background:var(--green-forest);color:#fff;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;bottom:-200px;left:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(231,118,37,.15),transparent 65%);pointer-events:none}
+.contact::after{content:"M";position:absolute;top:-80px;right:-30px;font-family:var(--serif);font-style:italic;font-size:520px;color:rgba(255,255,255,.03);line-height:1;pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start;position:relative;z-index:2}
+.contact .eyebrow{color:var(--orange-soft)}
+.contact .eyebrow::before{background:var(--orange-soft)}
+.contact h2{font-size:clamp(42px,5.6vw,84px);line-height:1;color:#fff;margin:22px 0 30px}
+.contact h2 em{color:var(--orange);font-style:italic}
+.contact .lead{color:rgba(255,255,255,.7);font-size:16px;line-height:1.65;margin-bottom:42px}
+
+.contact-info{display:grid;gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid rgba(255,255,255,.15)}
+.ci-row{display:flex;gap:18px;align-items:start}
+.ci-row .ico{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:var(--orange-soft);flex-shrink:0}
+.ci-row .ico svg{width:18px;height:18px}
+.ci-row strong{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:6px}
+.ci-row span{font-size:15px;color:rgba(255,255,255,.85);line-height:1.5}
+
+/* form */
+.form{background:rgba(255,255,255,.04);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:46px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{position:relative}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:10px}
+.field input,.field textarea,.field select{width:100%;padding:14px 0;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.25);color:#fff;font-size:15px;transition:border-color .3s ease;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-bottom-color:var(--orange)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.4)}
+.field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 6px center;background-size:16px}
+.field select option{background:var(--green-forest);color:#fff}
+.field textarea{resize:vertical;min-height:90px}
+.form .submit-row{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:32px;flex-wrap:wrap}
+.form .submit-row small{font-size:11.5px;color:rgba(255,255,255,.55);max-width:300px;line-height:1.5}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:#0A1F14;color:rgba(255,255,255,.65);padding:80px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px}
+.foot-brand .logo{color:#fff;margin-bottom:22px}
+.foot-brand p{font-size:14px;line-height:1.65;max-width:340px;margin-bottom:30px}
+.socials{display:flex;gap:10px}
+.socials a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:all .3s ease}
+.socials a:hover{background:var(--orange);color:#fff;transform:translateY(-3px)}
+.socials svg{width:16px;height:16px}
+
+.foot-col h5{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:22px}
+.foot-col ul{list-style:none;display:grid;gap:10px}
+.foot-col a{font-size:14px;transition:color .3s}
+.foot-col a:hover{color:var(--orange-soft)}
+.foot-newsletter p{font-size:14px;margin-bottom:18px;line-height:1.6}
+.foot-newsletter form{display:flex;border:1px solid rgba(255,255,255,.15);border-radius:50px;overflow:hidden}
+.foot-newsletter input{flex:1;padding:13px 18px;background:transparent;border:none;color:#fff;font-size:13.5px;outline:none}
+.foot-newsletter input::placeholder{color:rgba(255,255,255,.4)}
+.foot-newsletter button{padding:0 22px;background:var(--orange);color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:background .3s}
+.foot-newsletter button:hover{background:var(--green)}
+
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;font-size:12.5px}
+.foot-bottom .legal{display:flex;gap:24px;flex-wrap:wrap}
+
+/* ============================================================
+   FLOATING CHAT
+   ============================================================ */
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.chat-bubble{background:#fff;border-radius:18px;padding:14px 18px;font-size:13px;color:var(--ink);box-shadow:0 14px 32px rgba(0,0,0,.12);max-width:240px;animation:bubble 6s ease-in-out infinite;position:relative}
+.chat-bubble::after{content:"";position:absolute;bottom:-7px;right:30px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.chat-bubble strong{color:var(--green);display:block;margin-bottom:2px;font-weight:700}
+.chat-bubble small{color:var(--gray);font-size:11px;display:flex;align-items:center;gap:6px;margin-top:6px}
+@keyframes bubble{0%,80%,100%{opacity:0;transform:translateY(8px) scale(.95)}10%,70%{opacity:1;transform:translateY(0) scale(1)}}
+.chat-btn{width:62px;height:62px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(231,118,37,.45);transition:all .35s ease;position:relative}
+.chat-btn:hover{background:var(--green);transform:scale(1.07)}
+.chat-btn svg{width:26px;height:26px}
+.chat-btn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--orange);opacity:.4;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.8);opacity:.6}100%{transform:scale(1.3);opacity:0}}
+
+/* ============================================================
+   REVEAL ANIMATION
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-stagger > *{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal-stagger.in > *{opacity:1;transform:translateY(0)}
+.reveal-stagger.in > *:nth-child(1){transition-delay:.05s}
+.reveal-stagger.in > *:nth-child(2){transition-delay:.15s}
+.reveal-stagger.in > *:nth-child(3){transition-delay:.25s}
+.reveal-stagger.in > *:nth-child(4){transition-delay:.35s}
+.reveal-stagger.in > *:nth-child(5){transition-delay:.45s}
+.reveal-stagger.in > *:nth-child(6){transition-delay:.55s}
+.reveal-stagger.in > *:nth-child(7){transition-delay:.65s}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{height:60vh;min-height:420px;margin-bottom:40px}
+  .about-grid,.loc-grid,.contact-grid{grid-template-columns:1fr;gap:50px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .val-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-auto-rows:200px}
+  .cat-1{grid-column:span 12;grid-row:span 1}
+  .cat-2,.cat-3{grid-column:span 6}
+  .cat-4,.cat-5,.cat-6{grid-column:span 4}
+  .serv-row{grid-template-columns:40px 1fr 50px;gap:16px}
+  .serv-desc,.serv-tag{display:none}
+}
+@media (max-width:720px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .menu-toggle{display:flex}
+  .nav-links.mobile-open{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:30px var(--pad);border-top:1px solid var(--line);gap:18px}
+  .hero-stats{grid-template-columns:1fr;gap:18px}
+  .form{padding:28px}
+  .form-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .val-grid{grid-template-columns:1fr}
+  .cat-grid{grid-auto-rows:180px}
+  .cat-2,.cat-3,.cat-4,.cat-5,.cat-6{grid-column:span 12}
+  .marquee-item{font-size:24px}
+  .utility .right{display:none}
+  .chat-bubble{display:none}
+  .hv-3{display:none}
+  .hv-1{width:80%;left:0}
+  .hv-2{width:65%}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     UTILITY BAR
+     ========================================================= -->
+<div class="utility">
+  <div class="wrap row">
+    <div class="left">
+      <span><span class="dot"></span>Importadores y comercializadores oficiales — RD</span>
+    </div>
+    <div class="right">
+      <a href="tel:+18095343333">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (809) 534-3333
+      </a>
+      <a href="mailto:info@madeco.com.do">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        info@madeco.com.do
+      </a>
+      <span style="opacity:.6">Lun–Vie 8:00–17:30 · Sáb 8:00–13:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+<header class="header" id="header">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="MADECO inicio">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C7.5 2 5 6.5 5 10c0 3 1.8 5.4 4.5 6.4V20h5v-3.6C17.2 15.4 19 13 19 10c0-3.5-2.5-8-7-8zm-1 16v-2h2v2h-2zm1-4.5c-1.4 0-2.5-.8-2.5-2.5 0-.7.3-1.5 1-2 .4-.3 1-.5 1.5-.5s1.1.2 1.5.5c.7.5 1 1.3 1 2 0 1.7-1.1 2.5-2.5 2.5z"/>
+        </svg>
+      </span>
+      <span class="logo-text">
+        MADECO
+        <small>Maderas Decorativas</small>
+      </span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#" class="active">Inicio</a></li>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#categories">Portafolio</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Cotizar</a>
+      <a href="tel:+18095343333" class="btn btn-primary">
+        Hablar con un asesor
+        <span class="arrow">→</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-content reveal">
+        <div class="hero-meta">
+          <span class="eyebrow">Desde República Dominicana</span>
+          <span class="num">— 03 sucursales</span>
+        </div>
+        <h1>
+          Madera<br>
+          que <span class="it">inspira,</span><br>
+          calidad que <span class="underline">perdura.</span>
+        </h1>
+        <p class="hero-lead">
+          Importamos y comercializamos maderas preciosas, ferretería, tintes, barnices y todo lo necesario para llevar el acabado en madera a otro nivel — con el servicio que nuestros relacionados merecen.
+        </p>
+        <div class="hero-actions">
+          <a href="#categories" class="btn btn-primary">Ver portafolio<span class="arrow">→</span></a>
+          <a href="#services" class="btn btn-ghost">Nuestros servicios</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="num">+25<em>años</em></span><span class="label">de trayectoria</span></div>
+          <div class="stat"><span class="num">3<em>sedes</em></span><span class="label">a nivel nacional</span></div>
+          <div class="stat"><span class="num">+800<em>SKU</em></span><span class="label">en catálogo</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hv-img hv-1">
+          <img src="https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=900&q=80&auto=format&fit=crop" alt="Tablones de madera apilados" loading="lazy">
+        </div>
+        <div class="hv-img hv-2">
+          <img src="https://images.unsplash.com/photo-1606744824163-985d376605aa?w=800&q=80&auto=format&fit=crop" alt="Carpintero trabajando" loading="lazy">
+        </div>
+        <div class="hv-img hv-3">
+          <img src="https://images.unsplash.com/photo-1610720648650-83de01b21cdd?w=600&q=80&auto=format&fit=crop" alt="Detalle textura madera" loading="lazy">
+        </div>
+        <div class="hv-badge">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+          <span class="tx"><strong>FSC + Tratada</strong>Madera certificada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MARQUEE
+     ========================================================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Maderas Preciosas</span>
+    <span class="marquee-item">Ferretería</span>
+    <span class="marquee-item">Tintes &amp; Barnices</span>
+    <span class="marquee-item">Melaminas</span>
+    <span class="marquee-item">Pinturas</span>
+    <span class="marquee-item">Acabados</span>
+    <span class="marquee-item">Maderas Preciosas</span>
+    <span class="marquee-item">Ferretería</span>
+    <span class="marquee-item">Tintes &amp; Barnices</span>
+    <span class="marquee-item">Melaminas</span>
+    <span class="marquee-item">Pinturas</span>
+    <span class="marquee-item">Acabados</span>
+  </div>
+</div>
+
+<!-- =========================================================
+     ABOUT
+     ========================================================= -->
+<section class="section about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="about-num">— 01 / Nosotros</span>
+        <h2>Inspirando con <em>madera de calidad.</em></h2>
+        <p class="about-lead">
+          En MADECO acompañamos a arquitectos, constructoras, ebanistas y diseñadores con productos y servicios que elevan cada proyecto. La madera no es solo material — es identidad, atmósfera y oficio.
+        </p>
+        <div class="about-quote">
+          "Crear una experiencia única y satisfactoria, ofreciendo productos y servicios de calidad que inspiren a nuestros relacionados."
+        </div>
+        <a href="#contact" class="btn btn-primary">Conoce el equipo<span class="arrow">→</span></a>
+      </div>
+      <div class="mv-cards reveal-stagger">
+        <article class="mv-card">
+          <div class="mv-card-head">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+            <span class="tag">Misión</span>
+          </div>
+          <h3>Una experiencia que inspira.</h3>
+          <p>Ofrecer productos y servicios de calidad en el sector de maderas y afines, creando una experiencia única que nuestros relacionados recuerdan y recomiendan.</p>
+        </article>
+        <article class="mv-card">
+          <div class="mv-card-head">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <span class="tag">Visión</span>
+          </div>
+          <h3>Líderes del sector en RD y el Caribe.</h3>
+          <p>Ser referencia regional en maderas y afines, reconocidos por la calidad de nuestros productos, la solidez de nuestro equipo y el impacto positivo en cada proyecto.</p>
+        </article>
+        <article class="mv-card">
+          <div class="mv-card-head">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="tag">Valor central</span>
+          </div>
+          <h3>Excelencia en cada servicio.</h3>
+          <p>Respeto, ética, mejoramiento continuo, responsabilidad social y empatía guían cada interacción — desde la cotización hasta la entrega final.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- =========================================================
+     CATEGORIES
+     ========================================================= -->
+<section class="section categories" id="categories">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <div>
+        <span class="eyebrow">— 02 / Portafolio</span>
+        <h2 style="margin-top:18px">Cada categoría, <em>una solución completa.</em></h2>
+      </div>
+      <p>Más de 800 referencias entre maderas, herrajes, químicos para acabado, melaminas y pintura — todo bajo un mismo techo, con asesoría especializada.</p>
+    </div>
+
+    <div class="cat-grid reveal-stagger">
+      <article class="cat cat-1">
+        <img src="https://images.unsplash.com/photo-1605883705077-8d3d3cebe78c?w=1200&q=80&auto=format&fit=crop" alt="Maderas preciosas">
+        <div class="cat-content">
+          <span class="num">— 01</span>
+          <h3>Maderas Preciosas y Semi-preciosas</h3>
+          <p>Caoba, cedro, roble, pino tratado y especies importadas, en tablones, listones y láminas.</p>
+          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="cat cat-2">
+        <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=900&q=80&auto=format&fit=crop" alt="Tintes y barnices">
+        <div class="cat-content">
+          <span class="num">— 02</span>
+          <h3>Tintes &amp; Barnices</h3>
+          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="cat cat-3">
+        <img src="https://images.unsplash.com/photo-1609205807490-89c0b7163e9b?w=900&q=80&auto=format&fit=crop" alt="Ferretería">
+        <div class="cat-content">
+          <span class="num">— 03</span>
+          <h3>Artículos de Ferretería</h3>
+          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="cat cat-4">
+        <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&q=80&auto=format&fit=crop" alt="Melaminas">
+        <div class="cat-content">
+          <span class="num">— 04</span>
+          <h3>Melaminas &amp; Accesorios</h3>
+          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="cat cat-5">
+        <img src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=800&q=80&auto=format&fit=crop" alt="Pinturas">
+        <div class="cat-content">
+          <span class="num">— 05</span>
+          <h3>Pinturas Premium</h3>
+          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="cat cat-6">
+        <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=800&q=80&auto=format&fit=crop" alt="Accesorios y herramientas">
+        <div class="cat-content">
+          <span class="num">— 06</span>
+          <h3>Accesorios &amp; Herramientas</h3>
+          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SERVICES
+     ========================================================= -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="serv-head reveal">
+      <div>
+        <span class="eyebrow">— 03 / Servicios</span>
+        <h2>Más que productos: <em>oficio y soluciones</em> a la medida.</h2>
+      </div>
+      <p style="max-width:340px;color:rgba(255,255,255,.7);font-size:15px;line-height:1.65">Acompañamos cada etapa del proyecto, desde la elección del material hasta el acabado final.</p>
+    </div>
+
+    <div class="serv-list">
+      <div class="serv-row reveal">
+        <span class="serv-num">01</span>
+        <h3 class="serv-title">Corte de precisión</h3>
+        <p class="serv-desc">Corte a medida de tablones, melamina y derivados con tolerancias profesionales para construcción y carpintería fina.</p>
+        <span class="serv-tag">Carpintería</span>
+        <span class="serv-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+      <div class="serv-row reveal">
+        <span class="serv-num">02</span>
+        <h3 class="serv-title">Tratamientos de madera</h3>
+        <p class="serv-desc">Tratamientos preservantes, anti-polilla, ignifugados e impermeabilización para garantizar durabilidad en cualquier ambiente.</p>
+        <span class="serv-tag">Conservación</span>
+        <span class="serv-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+      <div class="serv-row reveal">
+        <span class="serv-num">03</span>
+        <h3 class="serv-title">Asesoría técnica</h3>
+        <p class="serv-desc">Acompañamiento experto para arquitectos, constructoras y ebanistas en selección de especies, acabados y compatibilidad de productos.</p>
+        <span class="serv-tag">Consultoría</span>
+        <span class="serv-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+      <div class="serv-row reveal">
+        <span class="serv-num">04</span>
+        <h3 class="serv-title">Despacho y logística</h3>
+        <p class="serv-desc">Entregas coordinadas en obra a nivel nacional desde nuestras tres sedes, con flota propia y manejo cuidadoso del material.</p>
+        <span class="serv-tag">Logística</span>
+        <span class="serv-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+      <div class="serv-row reveal">
+        <span class="serv-num">05</span>
+        <h3 class="serv-title">Suministro institucional</h3>
+        <p class="serv-desc">Programas de abastecimiento continuo para grandes proyectos, hoteles, fábricas de muebles y constructoras con condiciones preferenciales.</p>
+        <span class="serv-tag">B2B</span>
+        <span class="serv-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VALUES
+     ========================================================= -->
+<section class="section values">
+  <div class="wrap">
+    <div class="val-head reveal">
+      <span class="eyebrow">— 04 / Lo que nos define</span>
+      <h2>Siete valores, <em>una sola forma</em> de trabajar.</h2>
+    </div>
+    <div class="val-grid reveal-stagger">
+      <div class="val">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="num">— 01</span>
+        <h4>Respeto</h4>
+        <p>A las personas, a los procesos y a los compromisos adquiridos con cada cliente.</p>
+      </div>
+      <div class="val">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <span class="num">— 02</span>
+        <h4>Ética</h4>
+        <p>Hacemos lo correcto, también cuando nadie observa. Es la base de la confianza.</p>
+      </div>
+      <div class="val">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <span class="num">— 03</span>
+        <h4>Mejoramiento Contínuo</h4>
+        <p>Cada proyecto es una oportunidad para mejorar nuestros procesos y productos.</p>
+      </div>
+      <div class="val">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <span class="num">— 04</span>
+        <h4>Responsabilidad Social</h4>
+        <p>Trabajamos con maderas certificadas y prácticas que protegen el entorno y la comunidad.</p>
+      </div>
+      <div class="val">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <span class="num">— 05</span>
+        <h4>Trabajo en Equipo</h4>
+        <p>El conocimiento se multiplica cuando se comparte entre el equipo y el cliente.</p>
+      </div>
+      <div class="val">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <span class="num">— 06</span>
+        <h4>Excelencia en Servicio</h4>
+        <p>Atención cuidadosa y personalizada en cada interacción, sin excepción.</p>
+      </div>
+      <div class="val">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <span class="num">— 07</span>
+        <h4>Empatía</h4>
+        <p>Escuchamos antes de proponer. Cada proyecto tiene un contexto único.</p>
+      </div>
+      <div class="val" style="background:var(--green-forest);color:#fff">
+        <div class="ico" style="background:var(--orange);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        <span class="num" style="color:var(--orange-soft)">— En acción</span>
+        <h4 style="color:#fff">¿Trabajamos contigo?</h4>
+        <p style="color:rgba(255,255,255,.75);margin-bottom:18px">Cuéntanos sobre tu proyecto y te asesoramos sin compromiso.</p>
+        <a href="#contact" style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-soft)">Contactar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     LOCATIONS
+     ========================================================= -->
+<section class="section locations">
+  <div class="wrap">
+    <div class="loc-grid">
+      <div class="loc reveal">
+        <span class="eyebrow">— 05 / Sucursales</span>
+        <h2>Tres puntos, <em>una sola promesa.</em></h2>
+        <p class="loc-lead">
+          Atendemos toda la geografía dominicana desde tres sedes estratégicas. Visítanos en showroom o agenda una llamada con un asesor.
+        </p>
+        <ul class="loc-list" id="loc-list">
+          <li class="loc-item active" data-map="https://www.google.com/maps?q=Herrera+Santo+Domingo+Republica+Dominicana&output=embed">
+            <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div class="info">
+              <h4>Santo Domingo · Herrera</h4>
+              <p>Isabel Aguiar #60, Zona Industrial Herrera</p>
+            </div>
+            <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </li>
+          <li class="loc-item" data-map="https://www.google.com/maps?q=Autopista+Joaquin+Balaguer+Santiago+Republica+Dominicana&output=embed">
+            <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div class="info">
+              <h4>Santiago</h4>
+              <p>Autopista Joaquín Balaguer #26</p>
+            </div>
+            <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </li>
+          <li class="loc-item" data-map="https://www.google.com/maps?q=Veron+Punta+Cana+Republica+Dominicana&output=embed">
+            <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div class="info">
+              <h4>Bávaro · Punta Cana</h4>
+              <p>Carretera Verón, Punta Cana, Km 33.5</p>
+            </div>
+            <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </li>
+        </ul>
+      </div>
+      <div class="map-frame reveal">
+        <iframe id="map-iframe" src="https://www.google.com/maps?q=Herrera+Santo+Domingo+Republica+Dominicana&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación MADECO"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT
+     ========================================================= -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">— 06 / Contacto</span>
+        <h2>Cuéntanos sobre <em>tu próximo</em> proyecto.</h2>
+        <p class="lead">Respondemos en menos de 24 horas con asesoría técnica y cotización personalizada. Sin compromiso.</p>
+        <div class="contact-info">
+          <div class="ci-row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div><strong>Teléfono</strong><span>(809) 534-3333</span></div>
+          </div>
+          <div class="ci-row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <div><strong>Correo</strong><span>info@madeco.com.do</span></div>
+          </div>
+          <div class="ci-row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <div><strong>Horario</strong><span>Lun – Vie 8:00 – 17:30 · Sáb 8:00 – 13:00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label>Nombre *</label>
+            <input type="text" name="name" required placeholder="Tu nombre completo">
+          </div>
+          <div class="field">
+            <label>Empresa</label>
+            <input type="text" name="company" placeholder="Opcional">
+          </div>
+          <div class="field">
+            <label>Correo *</label>
+            <input type="email" name="email" required placeholder="tucorreo@empresa.com">
+          </div>
+          <div class="field">
+            <label>Teléfono</label>
+            <input type="tel" name="phone" placeholder="(809) 000-0000">
+          </div>
+          <div class="field full">
+            <label>Categoría de interés</label>
+            <select name="category">
+              <option value="">Selecciona una opción</option>
+              <option>Maderas preciosas y semi-preciosas</option>
+              <option>Tintes y barnices</option>
+              <option>Ferretería</option>
+              <option>Melaminas y accesorios</option>
+              <option>Pinturas</option>
+              <option>Servicios (corte, tratamiento)</option>
+              <option>Suministro institucional / Proyecto</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Mensaje *</label>
+            <textarea name="message" required placeholder="Cuéntanos sobre tu proyecto, plazos, cantidades estimadas..."></textarea>
+          </div>
+        </div>
+        <div class="submit-row">
+          <small>Al enviar aceptas nuestra política de privacidad y el tratamiento de tus datos para contactarte.</small>
+          <button type="submit" class="btn btn-primary">Enviar mensaje<span class="arrow">→</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.5 2 5 6.5 5 10c0 3 1.8 5.4 4.5 6.4V20h5v-3.6C17.2 15.4 19 13 19 10c0-3.5-2.5-8-7-8zm-1 16v-2h2v2h-2zm1-4.5c-1.4 0-2.5-.8-2.5-2.5 0-.7.3-1.5 1-2 .4-.3 1-.5 1.5-.5s1.1.2 1.5.5c.7.5 1 1.3 1 2 0 1.7-1.1 2.5-2.5 2.5z"/></svg>
+          </span>
+          <span class="logo-text">MADECO<small style="color:rgba(255,255,255,.5)">Maderas Decorativas</small></span>
+        </div>
+        <p>Importadores y comercializadores de maderas, ferretería, tintes, barnices y todo lo relacionado con el acabado en madera. Tres sedes en República Dominicana.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/madeco.do/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+          <a href="https://www.instagram.com/madeco.do/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://x.com/MADECOdo" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://www.youtube.com/@maderasdecorativas3479" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.linkedin.com/in/maderas-decorativas-119292405/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="#categories">Portafolio</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Categorías</h5>
+        <ul>
+          <li><a href="#categories">Maderas preciosas</a></li>
+          <li><a href="#categories">Tintes &amp; barnices</a></li>
+          <li><a href="#categories">Ferretería</a></li>
+          <li><a href="#categories">Melaminas</a></li>
+          <li><a href="#categories">Pinturas</a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-newsletter">
+        <h5>Newsletter</h5>
+        <p>Tendencias en madera, novedades de catálogo y promociones — directo a tu correo.</p>
+        <form onsubmit="event.preventDefault();this.querySelector('input').value='';alert('¡Gracias por suscribirte!')">
+          <input type="email" placeholder="tu@correo.com" required>
+          <button type="submit">Unirme</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MADECO Maderas Decorativas, S.R.L. — Todos los derechos reservados.</span>
+      <div class="legal">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos &amp; condiciones</a>
+        <a href="#">RNC</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     LIVE CHAT FLOATING
+     ========================================================= -->
+<div class="chat-fab">
+  <div class="chat-bubble" id="chat-bubble">
+    <strong>¿Necesitas asesoría?</strong>
+    Habla con un especialista en menos de 1 minuto.
+    <small><span style="width:7px;height:7px;border-radius:50%;background:#19c37d;display:inline-block"></span>En línea ahora</small>
+  </div>
+  <button class="chat-btn" aria-label="Abrir chat" onclick="toggleChat()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<script>
+/* HEADER scroll state */
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+/* MOBILE menu */
+const toggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('open');
+  navLinks.classList.toggle('mobile-open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  toggle.classList.remove('open');
+  navLinks.classList.remove('mobile-open');
+}));
+
+/* REVEAL on scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal,.reveal-stagger').forEach(el => io.observe(el));
+
+/* LOCATION switcher */
+document.querySelectorAll('.loc-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.loc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    document.getElementById('map-iframe').src = item.dataset.map;
+  });
+});
+
+/* CHAT toggle (placeholder) */
+function toggleChat() {
+  alert('Conectando con un asesor... (En producción: integración con WhatsApp Business / Tawk.to / Crisp)');
+}
+
+/* CONTACT form */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  const original = btn.innerHTML;
+  btn.innerHTML = 'Enviando...';
+  btn.style.opacity = '.7';
+  setTimeout(() => {
+    btn.innerHTML = '✓ Mensaje enviado';
+    setTimeout(() => {
+      e.target.reset();
+      btn.innerHTML = original;
+      btn.style.opacity = '1';
+      alert('¡Gracias! Un asesor te contactará pronto.');
+    }, 1500);
+  }, 800);
+}
+
+/* Active nav on scroll */
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+const navIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.getAttribute('id');
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => navIO.observe(s));
+</script>
+</body>
+</html>
